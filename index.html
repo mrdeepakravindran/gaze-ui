@@ -12,6 +12,26 @@ a{color:#fff}a:hover{color:#3DFF9A}
 a:focus-visible,button:focus-visible{outline:2px solid #3DFF9A;outline-offset:3px}
 @keyframes look{0%,14%{transform:translate(0,0)}22%,36%{transform:translate(-62px,0)}46%,60%{transform:translate(62px,0)}70%,88%{transform:translate(0,62px)}100%{transform:translate(0,0)}}
 @media (prefers-reduced-motion: reduce){.pupil{animation:none !important}.feed{transition:none !important}}
+body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+section{scroll-margin-top:8px}
+@media (max-width:640px){
+header{padding:16px 20px 0 !important;gap:4px !important}
+nav{width:100%;justify-content:space-between;gap:0 12px !important}
+nav a{min-height:44px;display:flex;align-items:center;padding:0 !important}
+header+section{padding:32px 20px 48px !important;gap:40px !important}
+h1{font-size:clamp(2.25rem,11.8vw,3.5rem) !important}
+h1+p{font-size:18px !important}
+header+section>div{flex-basis:100% !important;gap:24px !important}
+header+section svg{width:200px}
+header~section~section>div{padding:56px 20px !important;gap:32px !important}
+#watch>div{padding:32px 20px !important}
+#demo{max-width:min(100%,45svh) !important}
+#controls h3+p,#controls p{line-height:1.6 !important}
+#privacy h2,#privacy h2+div{flex-basis:100% !important}
+#get a{box-sizing:border-box;padding-left:16px !important;padding-right:16px !important;width:100%;text-align:center}
+header+section a{box-sizing:border-box;width:100%;text-align:center}
+footer>div{padding:24px 20px calc(24px + env(safe-area-inset-bottom)) !important}
+}
 </style>
 </head>
 <body>
