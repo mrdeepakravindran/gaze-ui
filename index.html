@@ -14,6 +14,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #3DFF9A;outline-offset:3p
 @media (prefers-reduced-motion: reduce){.pupil{animation:none !important}.feed{transition:none !important}}
 body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 section{scroll-margin-top:8px}
+#count[hidden]{display:none !important}
 @media (max-width:640px){
 header{padding:16px 20px 0 !important;gap:4px !important}
 nav{width:100%;justify-content:space-between;gap:0 12px !important}
@@ -117,7 +118,7 @@ footer>div{padding:24px 20px calc(24px + env(safe-area-inset-bottom)) !important
 <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px">
 <li style="border-top: 1px solid #5A5A5A; padding-top: 20px"><div style="font-size: 22px; font-weight: 500">1. Allow</div><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.55; color: #A6A6A6">Give camera access and turn on GAZE UI in Android's Accessibility settings. The microphone is optional.</p></li>
 <li style="border-top: 1px solid #5A5A5A; padding-top: 20px"><div style="font-size: 22px; font-weight: 500">2. Calibrate</div><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.55; color: #A6A6A6">Follow a dot around the screen. It takes about 40 seconds.</p></li>
-<li style="border-top: 1px solid #5A5A5A; padding-top: 20px"><div style="font-size: 22px; font-weight: 500">3. Start</div><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.55; color: #A6A6A6">Press Start GAZE and open another app. A small green dot shows the camera is on; tap it to stop.</p></li>
+<li style="border-top: 1px solid #5A5A5A; padding-top: 20px"><div style="font-size: 22px; font-weight: 500">3. Start</div><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.55; color: #A6A6A6">Choose Cooking, Eating or mehndi, Baby asleep or your own settings, press Start and open another app. A small green dot shows the camera is on; tap it to stop.</p></li>
 </ol>
 </div>
 </section>
@@ -139,8 +140,9 @@ footer>div{padding:24px 20px calc(24px + env(safe-area-inset-bottom)) !important
 <div style="max-width: 1200px; margin: 0 auto; padding: 120px 24px; display: flex; flex-direction: column; gap: 28px; align-items: flex-start">
 <h2 style="margin: 0; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.04em; font-weight: 600">Try GAZE UI.</h2>
 <p style="margin: 0; max-width: 34em; font-size: 18px; line-height: 1.6; color: #A6A6A6">This is an early build for Android 11 and newer. Eye tracking works best in good light, for large movements rather than tiny targets. Running the camera uses noticeably more battery.</p>
-<a href="https://github.com/mrdeepakravindran/gaze-ui/releases/download/v1.6.0/GAZE-UI-debug.apk" style="background: #ffffff; color: #000000; text-decoration: none; font-weight: 500; font-size: 17px; padding: 18px 32px; border-radius: 999px">Download the APK (110 MB)</a>
-<p style="margin: 0; max-width: 34em; font-size: 15px; line-height: 1.6; color: #A6A6A6">Version 1.6.0, a test build. Your phone will ask you to allow installs from your browser. If Accessibility says "Restricted setting", open App info, tap the three dots and choose Allow restricted settings.</p>
+<a href="https://github.com/mrdeepakravindran/gaze-ui/releases/download/v1.7.1/GAZE-UI-debug.apk" style="background: #ffffff; color: #000000; text-decoration: none; font-weight: 500; font-size: 17px; padding: 18px 32px; border-radius: 999px">Download the APK (110 MB)</a>
+<p id="count" hidden style="margin: 0; display: flex; align-items: baseline; gap: 12px; color: #A6A6A6; font-size: 18px"><b id="count-n" style="color: #3DFF9A; font-size: 44px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums"></b><span id="count-l"></span></p>
+<p style="margin: 0; max-width: 34em; font-size: 15px; line-height: 1.6; color: #A6A6A6">Version 1.7.1, a test build. Your phone will ask you to allow installs from your browser. If Accessibility says "Restricted setting", open App info, tap the three dots and choose Allow restricted settings.</p>
 </div>
 </section>
 
@@ -149,6 +151,18 @@ footer>div{padding:24px 20px calc(24px + env(safe-area-inset-bottom)) !important
 </footer>
 </div>
 <script>
+// Real downloads of every version's APK, as counted by GitHub. If GitHub can't be reached, nothing is shown.
+(function(){
+  var KEY='gaze-downloads',box=document.getElementById('count');
+  function show(n){if(!(n>0))return;document.getElementById('count-n').textContent=n.toLocaleString('en-IN');document.getElementById('count-l').textContent=n===1?'download':'downloads';box.hidden=false}
+  var old=null;try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(old&&Date.now()-old.t<6e5){show(old.n);return}
+  fetch('https://api.github.com/repos/mrdeepakravindran/gaze-ui/releases?per_page=100').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    var n=0;list.forEach(function(r){r.assets.forEach(function(a){if(/\.apk$/i.test(a.name))n+=a.download_count})});
+    try{localStorage.setItem(KEY,JSON.stringify({n:n,t:Date.now()}))}catch(e){}
+    show(n)
+  }).catch(function(){if(old)show(old.n)})
+})();
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){var v=document.getElementById('demo');v.autoplay=false;v.pause();}
 </script>
 </body>
