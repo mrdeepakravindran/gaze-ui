@@ -37,7 +37,6 @@ nav{display:flex;gap:30px;align-items:center;font-size:16px}nav a{text-decoratio
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:72px;align-items:center;padding-top:36px;padding-bottom:88px}
 .hero .say{display:grid;gap:28px;justify-items:start}.hero .say>p:first-of-type{font-size:23px;line-height:1.42;max-width:25em}
 figure{margin:0;position:relative}video{display:block;width:100%;aspect-ratio:9/16;border-radius:34px;background:#111}
-figcaption{margin-top:12px;font-size:14px;line-height:1.4;color:#A9B0AD;text-align:center}
 .pause{position:absolute;right:14px;top:14px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.55);cursor:pointer;display:grid;place-items:center;padding:0}
 .pause svg{width:18px;height:18px;fill:#fff}.pause .play,.pause.off .stop{display:none}.pause.off .play{display:block}
 .band{padding:104px 0}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:center}
@@ -76,9 +75,10 @@ details>div{padding:0 44px 26px 0;display:grid;gap:14px;max-width:46em}.faq{marg
 .get{background:#3DFF9A;color:#000;padding:104px 0}.get .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px;align-items:center}.get .in{display:grid;gap:26px;justify-items:start}
 .get .btn{background:#000;color:#fff}.get .btn:hover{background:#1c2b23}.get :focus-visible{outline-color:#000}
 .qr{width:236px;text-align:center;font-weight:500;font-size:17px;line-height:1.35}.qr svg{display:block;width:100%;border-radius:20px;margin-bottom:14px}
-#count[hidden],.iphone,.bar[hidden]{display:none!important}.ios .iphone{display:block!important}.ios .android{display:none!important}
+.count[hidden],.iphone,.bar[hidden]{display:none!important}.ios .iphone{display:block!important}.ios .android{display:none!important}
 footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom));font-size:15px;color:#A9B0AD}
 .bar{display:none}
+.count{display:flex;align-items:baseline;gap:10px;font-size:19px}.count b{font-size:40px;line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.hero .count b{color:#3DFF9A}
 @media (max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,270px);gap:36px}.two{gap:36px}.asks{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){
  .wrap{padding:0 20px}nav a:not(.keep){display:none}header .wrap{min-height:64px}
@@ -100,13 +100,13 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom));font-size:15px;co
 <h1>Your phone. Your&nbsp;body. A&nbsp;new interface.</h1>
 <p>Scroll with your eyes. Like with a smile. For when your hands are busy cooking, eating or holding a sleeping baby.</p>
 <a class="btn dl" id="hero-btn" href="#get">Get the free Android app</a>
+<p class="count" hidden><b></b> <span></span></p>
 <p class="soft small android">For Android 11 and newer. Your camera images never leave your phone.</p>
 <p class="soft small iphone">GAZE UI works on Android only, not iPhone. Know someone with an Android phone? Send them this page.</p>
 </div>
 <figure>
 <video id="demo" src="gaze-demo.mp4" poster="gaze-demo.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A father with a sleeping baby in his arms scrolls his phone with his eyes, then smiles. Text: Baby asleep. Arms full. Still scrolling."></video>
 <button class="pause" id="pause" type="button" aria-label="Pause the video"><svg class="stop" viewBox="0 0 18 18"><path d="M3 1h4v16H3zM11 1h4v16h-4z"/></svg><svg class="play" viewBox="0 0 18 18"><path d="M4 1l13 8-13 8z"/></svg></button>
-<figcaption>Made with AI to show the idea. Not a recording of the app.</figcaption>
 </figure>
 </div></section>
 <section class="band cooking" id="cooking"><div class="wrap two"><div><h2>Dough on your hands?</h2><p class="lead">The recipe moves on when you nod, and stays put when you look around.</p><ul class="moves"><li class="k1"><b>Nod</b> to move down the recipe.</li><li class="k2"><b>Open your mouth, then look</b> at an ingredient to ask what it is.</li><li class="k3"><b>Say it out loud:</b> “What can I use instead?”</li></ul><p class="small" style="margin-top:22px;max-width:30em">Answers come from online AI. You switch it on yourself, with your own Claude key.</p></div><svg class="scene cook" viewBox="0 0 540 410" role="img" aria-label="A face nods and the recipe on a phone moves down. It opens its mouth and a pointer lands on an ingredient. It speaks and an answer appears."><g class="face "><circle class="ring" cx="92" cy="150" r="62"/><circle class="ring" cx="238" cy="150" r="62"/><g class="pupils"><circle class="p pl" cx="92" cy="150" r="24"/><circle class="p" cx="238" cy="150" r="24"/></g><path class="lid" d="M34 154q58 26 116 0"/><path class="m m0" d="M128 276h74"/><path class="m smile" d="M112 262q53 58 106 0"/><ellipse class="m open" cx="165" cy="278" rx="26" ry="30"/><g class="b3 bubble"><path d="M22 338h286v56H22z"/><path d="M150 338l16-20 14 20z"/><text x="165" y="373" text-anchor="middle">What can I use instead?</text></g></g><rect x="338" y="24" width="184" height="362" rx="30" fill="#000"/><clipPath id="c1"><rect x="352" y="38" width="156" height="334" rx="18"/></clipPath><g clip-path="url(#c1)"><rect x="352" y="38" width="156" height="334" fill="#FBF3DF"/><g class="page"><rect x="352" y="38" width="156" height="130" fill="#E2622B"/><ellipse cx="430" cy="104" rx="56" ry="38" fill="#fff"/><ellipse cx="430" cy="102" rx="44" ry="28" fill="#D9963F"/><rect x="370" y="196" width="96" height="10" rx="5" fill="#3a3327"/><path d="M370 223h120" stroke="#dccfae" stroke-width="2"/><rect x="370" y="240" width="74" height="10" rx="5" fill="#3a3327"/><path d="M370 267h120" stroke="#dccfae" stroke-width="2"/><rect x="370" y="284" width="112" height="10" rx="5" fill="#3a3327"/><path d="M370 311h120" stroke="#dccfae" stroke-width="2"/><rect x="370" y="328" width="84" height="10" rx="5" fill="#3a3327"/><path d="M370 355h120" stroke="#dccfae" stroke-width="2"/><rect x="370" y="372" width="100" height="10" rx="5" fill="#3a3327"/><path d="M370 399h120" stroke="#dccfae" stroke-width="2"/><rect x="370" y="416" width="66" height="10" rx="5" fill="#3a3327"/><path d="M370 443h120" stroke="#dccfae" stroke-width="2"/><rect x="370" y="460" width="108" height="10" rx="5" fill="#3a3327"/><path d="M370 487h120" stroke="#dccfae" stroke-width="2"/><rect x="370" y="504" width="90" height="10" rx="5" fill="#3a3327"/><path d="M370 531h120" stroke="#dccfae" stroke-width="2"/><rect x="370" y="548" width="78" height="10" rx="5" fill="#3a3327"/><path d="M370 575h120" stroke="#dccfae" stroke-width="2"/><rect x="370" y="592" width="102" height="10" rx="5" fill="#3a3327"/><path d="M370 619h120" stroke="#dccfae" stroke-width="2"/><rect x="370" y="636" width="86" height="10" rx="5" fill="#3a3327"/><path d="M370 663h120" stroke="#dccfae" stroke-width="2"/></g><g class="b2"><rect x="360" y="180" width="140" height="42" rx="8" fill="none" stroke="#0B8F4C" stroke-width="5"/></g><g class="b3"><rect x="352" y="38" width="156" height="334" fill="#050807"/><rect x="370" y="80" width="112" height="13" rx="6" fill="#fff"/><rect x="370" y="112" width="118" height="8" rx="4" fill="#cfd8d4"/><rect x="370" y="130" width="98" height="8" rx="4" fill="#cfd8d4"/><rect x="370" y="148" width="108" height="8" rx="4" fill="#cfd8d4"/><rect x="368" y="292" width="58" height="58" rx="12" fill="#103d26" stroke="#3DFF9A" stroke-width="3"/><rect x="436" y="292" width="58" height="58" rx="12" fill="#1a1f1d"/></g></g></svg></div></section>
@@ -148,7 +148,7 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom));font-size:15px;co
 <h2>Hands full? You’re&nbsp;ready.</h2>
 <a class="btn android" href="https://github.com/mrdeepakravindran/gaze-ui/releases/latest/download/GAZE-UI-debug.apk">Download GAZE UI, free</a>
 <button class="btn iphone" id="share" type="button">Send to an Android phone</button>
-<p id="count" hidden style="font-size:21px"><b id="count-n" style="font-weight:600"></b> downloads so far</p>
+<p class="count" hidden><b></b> <span></span></p>
 <p class="small" style="max-width:32em">110 MB, so use Wi-Fi. <span id="ver">This is an early test version</span> for Android 11 and newer. <a href="#install">How to install</a></p>
 </div>
 <div class="qr"><svg role="img" aria-label="QR code for gazeui.app" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" class="segno"><path fill="#fff" d="M0 0h29v29h-29z"/><path class="qrline" stroke="#000" d="M2 2.5h7m1 0h1m1 0h3m2 0h1m2 0h7m-25 1h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m5 0h2m2 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m2 0h1m3 0h1m1 0h2m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h4m1 0h1m1 0h1m-15 1h2m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h5m-25 1h1m1 0h4m1 0h1m1 0h2m1 0h1m3 0h3m5 0h1m-25 1h2m2 0h3m2 0h5m2 0h1m1 0h2m2 0h3m-25 1h1m1 0h2m1 0h1m1 0h1m1 0h1m6 0h1m6 0h1m-22 1h1m3 0h1m1 0h1m1 0h2m3 0h4m2 0h1m1 0h2m-24 1h2m1 0h2m1 0h1m2 0h3m5 0h1m2 0h1m2 0h1m-25 1h1m2 0h1m1 0h3m2 0h1m1 0h3m4 0h1m2 0h3m-24 1h1m6 0h4m2 0h2m1 0h2m1 0h1m2 0h1m-24 1h1m1 0h1m1 0h3m1 0h2m2 0h2m1 0h7m-14 1h2m1 0h2m2 0h2m3 0h2m1 0h2m-25 1h7m1 0h2m3 0h1m1 0h2m1 0h1m1 0h2m1 0h2m-25 1h1m5 0h1m2 0h1m1 0h1m2 0h1m1 0h1m3 0h2m1 0h2m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h6m2 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h1m7 0h4m-23 1h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h2m3 0h1m3 0h1m-25 1h1m5 0h1m1 0h7m1 0h1m3 0h2m1 0h1m-24 1h7m3 0h3m2 0h5m3 0h2"/></svg>
@@ -172,9 +172,9 @@ Point your Android phone’s camera here to open this page on it.</div>
     if(!calm){var o=new IntersectionObserver(function(l){l.forEach(function(e){e.target.classList.toggle('run',e.isIntersecting)})},{threshold:.25});document.querySelectorAll('.band').forEach(function(b){o.observe(b)})}
     var near={},w=new IntersectionObserver(function(l){l.forEach(function(e){near[e.target.id]=e.isIntersecting});$('bar').hidden=!!(near['hero-btn']||near.get)});w.observe($('hero-btn'));w.observe($('get'));
   }
-  // Version and downloads come from GitHub. The count appears once it reaches 100.
+  // Version and downloads come from GitHub. If GitHub can’t be reached, no count is shown.
   var KEY='gaze-releases',old=null;
-  function show(d){if(!d)return;if(d.v)$('ver').textContent='Version '+d.v+' is an early test version';if(d.n>=100){$('count-n').textContent=d.n.toLocaleString('en-IN');$('count').hidden=false}}
+  function show(d){if(!d)return;if(d.v)$('ver').textContent='Version '+d.v+' is an early test version';if(d.n>0)document.querySelectorAll('.count').forEach(function(c){c.querySelector('b').textContent=d.n.toLocaleString('en-IN');c.querySelector('span').textContent=d.n===1?'download so far':'downloads so far';c.hidden=false})}
   try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(old&&Date.now()-old.t<6e5){show(old);return}
   fetch('https://api.github.com/repos/mrdeepakravindran/gaze-ui/releases?per_page=100').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
