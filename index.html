@@ -2,168 +2,187 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GAZE UI: your phone, your body, a new interface</title>
-<meta name="description" content="Look at anything on your Android phone to press it, translate it or ask AI what it is. Hands-free, with your eyes, expressions and voice.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GAZE UI: use your Android phone without touching it</title>
+<meta name="description" content="Scroll with your eyes and like with a smile. A free Android app for when your hands are busy cooking, eating or holding a sleeping baby.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://gazeui.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gazeui.app/">
+<meta property="og:title" content="Hands full? Use your phone with your eyes.">
+<meta property="og:description" content="Look down to scroll. Smile to like. GAZE UI is a free Android app.">
+<meta property="og:image" content="https://gazeui.app/gaze-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23000' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%233DFF9A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <style>
-body{margin:0;background:#000}
-a{color:#fff}a:hover{color:#3DFF9A}
-a:focus-visible,button:focus-visible{outline:2px solid #3DFF9A;outline-offset:3px}
-@keyframes look{0%,14%{transform:translate(0,0)}22%,36%{transform:translate(-62px,0)}46%,60%{transform:translate(62px,0)}70%,88%{transform:translate(0,62px)}100%{transform:translate(0,0)}}
-@media (prefers-reduced-motion: reduce){.pupil{animation:none !important}.feed{transition:none !important}}
-body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-section{scroll-margin-top:8px}
-#count[hidden]{display:none !important}
-@media (max-width:640px){
-header{padding:16px 20px 0 !important;gap:4px !important}
-nav{width:100%;justify-content:space-between;gap:0 12px !important}
-nav a{min-height:44px;display:flex;align-items:center;padding:0 !important}
-header+section{padding:32px 20px 48px !important;gap:40px !important}
-h1{font-size:clamp(2.25rem,11.8vw,3.5rem) !important}
-h1+p{font-size:18px !important}
-header+section>div{flex-basis:100% !important;gap:24px !important}
-header+section svg{width:200px}
-header~section~section>div{padding:56px 20px !important;gap:32px !important}
-#watch>div{padding:32px 20px !important}
-#demo{max-width:min(100%,45svh) !important}
-#controls h3+p,#controls p{line-height:1.6 !important}
-#privacy h2,#privacy h2+div{flex-basis:100% !important}
-#get a{box-sizing:border-box;padding-left:16px !important;padding-right:16px !important;width:100%;text-align:center}
-header+section a{box-sizing:border-box;width:100%;text-align:center}
-footer>div{padding:24px 20px calc(24px + env(safe-area-inset-bottom)) !important}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#000;color:#fff;font:400 18px/1.55 Geist,system-ui,sans-serif}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:600;letter-spacing:-.04em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(2.7rem,6.6vw,5.6rem);letter-spacing:-.045em}h2{font-size:clamp(2.4rem,5.4vw,4.6rem)}
+a{color:inherit}:focus-visible{outline:3px solid #3DFF9A;outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.soft{color:#A9B0AD}.small{font-size:16px;line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 34px;border-radius:999px;background:#3DFF9A;color:#000;font-weight:600;font-size:19px;text-decoration:none;border:0;font-family:inherit;cursor:pointer}
+.btn:hover{background:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;text-decoration:none}
+.logo i{width:24px;height:24px;border:3px solid #fff;border-radius:50%;display:grid;place-items:center}.logo i::after{content:"";width:8px;height:8px;border-radius:50%;background:#3DFF9A}
+nav{display:flex;gap:30px;align-items:center;font-size:16px}nav a{text-decoration:none;padding:12px 0}nav a:hover{color:#3DFF9A}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:72px;align-items:center;padding-top:36px;padding-bottom:88px}
+.hero .say{display:grid;gap:28px;justify-items:start}.hero .say>p:first-of-type{font-size:23px;line-height:1.42;max-width:25em}
+figure{margin:0;position:relative}video{display:block;width:100%;aspect-ratio:9/16;border-radius:34px;background:#111}
+figcaption{margin-top:12px;font-size:14px;line-height:1.4;color:#A9B0AD;text-align:center}
+.pause{position:absolute;right:14px;top:14px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.55);cursor:pointer;display:grid;place-items:center;padding:0}
+.pause svg{width:18px;height:18px;fill:#fff}.pause .play,.pause.off .stop{display:none}.pause.off .play{display:block}
+.band{padding:104px 0}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:center}
+.lead{font-size:22px;line-height:1.42;margin-top:22px;max-width:24em}
+.moves{margin-top:34px;display:grid;gap:14px;font-size:21px;line-height:1.35}.moves li{position:relative;padding-left:36px}.moves b{font-weight:600}
+.moves li::before,.moves li::after{content:"";position:absolute;left:0;top:.18em;width:20px;height:20px;border-radius:50%;border:3px solid currentColor}.moves li::after{left:6px;top:calc(.18em + 6px);width:8px;height:8px;border:0;background:currentColor;opacity:0}
+.cooking{background:#FFC02E;color:#000}.eating{background:#D0105A}.night{background:#17204D}
+.scene{width:100%;height:auto;overflow:visible}.ring,.m,.lid{fill:none;stroke:currentColor;stroke-width:11;stroke-linecap:round}.p{fill:currentColor}.night .p{fill:#3DFF9A}
+.open{fill:currentColor}.lid,.smile,.open,.b2,.b3,.heart{opacity:0}.heart{fill:#fff;transform-box:fill-box;transform-origin:center}
+.bubble path{fill:#000}.bubble text{fill:#fff;font:500 23px Geist,system-ui,sans-serif}
+/* One nine-second loop, three beats of three seconds. The face, the phone and the list share it. */
+.run .k1::after,.run .on1{animation:b1 9s infinite}.run .k2::after,.run .b2{animation:b2 9s infinite}.run .k3::after,.run .b3{animation:b3 9s infinite}
+@keyframes b1{0%,5%{opacity:0}7%,26%{opacity:1}29%,100%{opacity:0}}
+@keyframes b2{0%,37%{opacity:0}40%,60%{opacity:1}63%,100%{opacity:0}}
+@keyframes b3{0%,70%{opacity:0}73%,95%{opacity:1}98%,100%{opacity:0}}
+@keyframes hide2{0%,37%{opacity:1}40%,60%{opacity:0}63%,100%{opacity:1}}
+@keyframes hide3{0%,70%{opacity:1}73%,95%{opacity:0}98%,100%{opacity:1}}
+.run .cook .face{animation:nod 9s infinite}@keyframes nod{0%,6%{transform:none}10%{transform:translateY(34px)}15%,100%{transform:none}}
+.run .cook .page{animation:recipe 9s infinite}@keyframes recipe{0%,12%{transform:none}20%,95%{transform:translateY(-176px)}100%{transform:none}}
+.run .cook .open{animation:talk 9s infinite}@keyframes talk{0%,37%{opacity:0}40%,46%{opacity:1}49%,70%{opacity:0}73%,76%{opacity:1}78%{opacity:0}80%,83%{opacity:1}85%,100%{opacity:0}}
+.run .cook .m0{animation:untalk 9s infinite}@keyframes untalk{0%,37%{opacity:1}40%,46%{opacity:0}49%,70%{opacity:1}73%,76%{opacity:0}78%{opacity:1}80%,83%{opacity:0}85%,100%{opacity:1}}
+.run .cook .pupils{animation:side 9s infinite}@keyframes side{0%,44%{transform:none}49%,95%{transform:translate(26px,4px)}100%{transform:none}}
+.run .eat .pupils{animation:down 9s infinite}@keyframes down{0%,6%{transform:none}9%,22%{transform:translateY(27px)}26%,100%{transform:none}}
+.run .eat .page{animation:next 9s infinite}@keyframes next{0%,15%{transform:none}21%,97%{transform:translateY(-344px)}100%{transform:none}}
+.run .eat .smile{animation:b2 9s infinite}.run .eat .m0{animation:hide2 9s infinite}.run .eat .heart{animation:pop2 9s infinite}@keyframes pop2{0%,43%{opacity:0;transform:scale(.4)}47%,58%{opacity:1;transform:none}63%,100%{opacity:0;transform:none}}
+.run .eat .lid{animation:b3w 9s infinite}.run .eat .pl{animation:hide3w 9s infinite}@keyframes b3w{0%,70%{opacity:0}72%,80%{opacity:1}82%,100%{opacity:0}}@keyframes hide3w{0%,70%{opacity:1}72%,80%{opacity:0}82%,100%{opacity:1}}
+.run .baby .pupils{animation:downup 9s infinite}@keyframes downup{0%,6%{transform:none}9%,22%{transform:translateY(27px)}27%,37%{transform:none}41%,55%{transform:translateY(-27px)}60%,100%{transform:none}}
+.run .baby .page{animation:thereback 9s infinite}@keyframes thereback{0%,14%{transform:none}21%,46%{transform:translateY(-344px)}53%,100%{transform:none}}
+.run .baby .smile{animation:b3 9s infinite}.run .baby .m0{animation:hide3 9s infinite}.run .baby .heart{animation:pop3 9s infinite}@keyframes pop3{0%,76%{opacity:0;transform:scale(.4)}80%,92%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+.plain{padding:112px 0}.plain+.plain{padding-top:0}
+.asks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;margin:52px 0 36px}.asks h3{font-size:25px;font-weight:600;letter-spacing:-.02em;color:#3DFF9A}.asks p{margin-top:8px}
+.steps{counter-reset:s;display:grid;gap:0;margin-top:52px;max-width:860px}.steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;padding:26px 0;border-top:1px solid #333}.steps li::before{content:counter(s);font-size:40px;line-height:1;font-weight:600;color:#3DFF9A}.steps h3{font-size:25px;line-height:1.2;font-weight:600;letter-spacing:-.02em}.steps p{margin-top:8px}
+details{border-top:1px solid #333}details:last-of-type{border-bottom:1px solid #333}summary{cursor:pointer;list-style:none;padding:22px 44px 22px 0;font-size:22px;line-height:1.3;font-weight:500;position:relative}summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:30px;width:11px;height:11px;border:solid #3DFF9A;border-width:0 3px 3px 0;transform:rotate(45deg)}details[open] summary::after{transform:rotate(225deg);top:36px}
+details>div{padding:0 44px 26px 0;display:grid;gap:14px;max-width:46em}.faq{margin-top:44px}
+.get{background:#3DFF9A;color:#000;padding:104px 0}.get .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px;align-items:center}.get .in{display:grid;gap:26px;justify-items:start}
+.get .btn{background:#000;color:#fff}.get .btn:hover{background:#1c2b23}.get :focus-visible{outline-color:#000}
+.qr{width:236px;text-align:center;font-weight:500;font-size:17px;line-height:1.35}.qr svg{display:block;width:100%;border-radius:20px;margin-bottom:14px}
+#count[hidden],.iphone,.bar[hidden]{display:none!important}.ios .iphone{display:block!important}.ios .android{display:none!important}
+footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom));font-size:15px;color:#A9B0AD}
+.bar{display:none}
+@media (max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,270px);gap:36px}.two{gap:36px}.asks{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){
+ .wrap{padding:0 20px}nav a:not(.keep){display:none}header .wrap{min-height:64px}
+ .hero .wrap{grid-template-columns:1fr;gap:40px;padding-top:20px;padding-bottom:64px}.hero .say{gap:22px}.hero .say>p:first-of-type{font-size:20px}h1{font-size:clamp(2.6rem,12.4vw,3.8rem)}
+ .hero .btn,.get .btn{width:100%}figure{max-width:min(100%,58svh);margin:0 auto}
+ .band{padding:68px 0}.two{grid-template-columns:1fr;gap:44px}.lead{font-size:20px;margin-top:16px}.moves{font-size:20px;margin-top:26px}
+ .plain{padding:76px 0}.asks{grid-template-columns:1fr;gap:26px;margin:36px 0 28px}.steps{margin-top:34px}.steps li{grid-template-columns:46px 1fr}.steps li::before{font-size:32px}
+ .get{padding:76px 0 120px}.get .wrap{grid-template-columns:1fr}.qr{display:none}footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+ .bar{display:block;position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(0,0,0,.92);z-index:5}.bar .btn{width:100%;min-height:54px}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.eat .smile,.baby .smile,.eat .heart,.baby .heart{opacity:1}.eat .m0,.baby .m0{opacity:0}.moves li::after{opacity:1}}
 </style>
 </head>
 <body>
-<div style="font-family: Geist, system-ui, sans-serif; background: #000000; color: #ffffff">
-
-<header style="max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<div style="font-size: 18px; font-weight: 600">GAZE UI</div>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px">
-<a href="#watch" style="text-decoration: none; padding: 12px 0">Watch</a>
-<a href="#ask" style="text-decoration: none; padding: 12px 0">Ask</a>
-<a href="#controls" style="text-decoration: none; padding: 12px 0">Controls</a>
-<a href="#privacy" style="text-decoration: none; padding: 12px 0">Privacy</a>
-<a href="#get" style="text-decoration: none; padding: 12px 0">Get the app</a>
-</nav>
-</header>
-
-<section style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 120px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
-<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 32px; align-items: flex-start">
-<h1 style="margin: 0; font-size: clamp(3rem, 7vw, 6rem); line-height: 0.98; letter-spacing: -0.045em; font-weight: 600">Your phone.<br>Your body.<br>A new interface.</h1>
-<p style="margin: 0; font-size: 21px; line-height: 1.5; color: #A6A6A6; max-width: 30em">Hold your eyes on anything on your phone screen to press it, translate it or ask AI what it is. Scroll, like and go back without lifting a finger.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
-<a href="#get" style="background: #ffffff; color: #000000; text-decoration: none; font-weight: 500; font-size: 17px; padding: 18px 32px; border-radius: 999px">Get the Android app</a>
-<span style="color: #A6A6A6; font-size: 15px">Early build. Android 11 and newer.</span>
+<header><div class="wrap"><a class="logo" href="#top"><i></i>GAZE UI</a><nav aria-label="Main"><a href="#cooking">What it's for</a><a href="#install">How to install</a><a href="#questions">Questions</a><a class="keep" href="#get">Get the app</a></nav></div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+<div class="say">
+<h1>Your phone. Your&nbsp;body. A&nbsp;new interface.</h1>
+<p>Scroll with your eyes. Like with a smile. For when your hands are busy cooking, eating or holding a sleeping baby.</p>
+<a class="btn dl" id="hero-btn" href="#get">Get the free Android app</a>
+<p class="soft small android">For Android 11 and newer. Your camera images never leave your phone.</p>
+<p class="soft small iphone">GAZE UI works on Android only, not iPhone. Know someone with an Android phone? Send them this page.</p>
 </div>
+<figure>
+<video id="demo" src="gaze-demo.mp4" poster="gaze-demo.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A father with a sleeping baby in his arms scrolls his phone with his eyes, then smiles. Text: Baby asleep. Arms full. Still scrolling."></video>
+<button class="pause" id="pause" type="button" aria-label="Pause the video"><svg class="stop" viewBox="0 0 18 18"><path d="M3 1h4v16H3zM11 1h4v16h-4z"/></svg><svg class="play" viewBox="0 0 18 18"><path d="M4 1l13 8-13 8z"/></svg></button>
+<figcaption>Made with AI to show the idea. Not a recording of the app.</figcaption>
+</figure>
+</div></section>
+<section class="band cooking" id="cooking"><div class="wrap two"><div><h2>Dough on your hands?</h2><p class="lead">The recipe moves on when you nod, and stays put when you look around.</p><ul class="moves"><li class="k1"><b>Nod</b> to move down the recipe.</li><li class="k2"><b>Open your mouth, then look</b> at an ingredient to ask what it is.</li><li class="k3"><b>Say it out loud:</b> “What can I use instead?”</li></ul><p class="small" style="margin-top:22px;max-width:30em">Answers come from online AI. You switch it on yourself, with your own Claude key.</p></div><svg class="scene cook" viewBox="0 0 540 410" role="img" aria-label="A face nods and the recipe on a phone moves down. It opens its mouth and a pointer lands on an ingredient. It speaks and an answer appears."><g class="face "><circle class="ring" cx="92" cy="150" r="62"/><circle class="ring" cx="238" cy="150" r="62"/><g class="pupils"><circle class="p pl" cx="92" cy="150" r="24"/><circle class="p" cx="238" cy="150" r="24"/></g><path class="lid" d="M34 154q58 26 116 0"/><path class="m m0" d="M128 276h74"/><path class="m smile" d="M112 262q53 58 106 0"/><ellipse class="m open" cx="165" cy="278" rx="26" ry="30"/><g class="b3 bubble"><path d="M22 338h286v56H22z"/><path d="M150 338l16-20 14 20z"/><text x="165" y="373" text-anchor="middle">What can I use instead?</text></g></g><rect x="338" y="24" width="184" height="362" rx="30" fill="#000"/><clipPath id="c1"><rect x="352" y="38" width="156" height="334" rx="18"/></clipPath><g clip-path="url(#c1)"><rect x="352" y="38" width="156" height="334" fill="#FBF3DF"/><g class="page"><rect x="352" y="38" width="156" height="130" fill="#E2622B"/><ellipse cx="430" cy="104" rx="56" ry="38" fill="#fff"/><ellipse cx="430" cy="102" rx="44" ry="28" fill="#D9963F"/><rect x="370" y="196" width="96" height="10" rx="5" fill="#3a3327"/><path d="M370 223h120" stroke="#dccfae" stroke-width="2"/><rect x="370" y="240" width="74" height="10" rx="5" fill="#3a3327"/><path d="M370 267h120" stroke="#dccfae" stroke-width="2"/><rect x="370" y="284" width="112" height="10" rx="5" fill="#3a3327"/><path d="M370 311h120" stroke="#dccfae" stroke-width="2"/><rect x="370" y="328" width="84" height="10" rx="5" fill="#3a3327"/><path d="M370 355h120" stroke="#dccfae" stroke-width="2"/><rect x="370" y="372" width="100" height="10" rx="5" fill="#3a3327"/><path d="M370 399h120" stroke="#dccfae" stroke-width="2"/><rect x="370" y="416" width="66" height="10" rx="5" fill="#3a3327"/><path d="M370 443h120" stroke="#dccfae" stroke-width="2"/><rect x="370" y="460" width="108" height="10" rx="5" fill="#3a3327"/><path d="M370 487h120" stroke="#dccfae" stroke-width="2"/><rect x="370" y="504" width="90" height="10" rx="5" fill="#3a3327"/><path d="M370 531h120" stroke="#dccfae" stroke-width="2"/><rect x="370" y="548" width="78" height="10" rx="5" fill="#3a3327"/><path d="M370 575h120" stroke="#dccfae" stroke-width="2"/><rect x="370" y="592" width="102" height="10" rx="5" fill="#3a3327"/><path d="M370 619h120" stroke="#dccfae" stroke-width="2"/><rect x="370" y="636" width="86" height="10" rx="5" fill="#3a3327"/><path d="M370 663h120" stroke="#dccfae" stroke-width="2"/></g><g class="b2"><rect x="360" y="180" width="140" height="42" rx="8" fill="none" stroke="#0B8F4C" stroke-width="5"/></g><g class="b3"><rect x="352" y="38" width="156" height="334" fill="#050807"/><rect x="370" y="80" width="112" height="13" rx="6" fill="#fff"/><rect x="370" y="112" width="118" height="8" rx="4" fill="#cfd8d4"/><rect x="370" y="130" width="98" height="8" rx="4" fill="#cfd8d4"/><rect x="370" y="148" width="108" height="8" rx="4" fill="#cfd8d4"/><rect x="368" y="292" width="58" height="58" rx="12" fill="#103d26" stroke="#3DFF9A" stroke-width="3"/><rect x="436" y="292" width="58" height="58" rx="12" fill="#1a1f1d"/></g></g></svg></div></section>
+<section class="band eating" id="eating"><div class="wrap two"><div><h2>Biryani fingers. Wet&nbsp;mehndi.</h2><p class="lead">Reels go on without a single smudge. Chewing and talking do nothing.</p><ul class="moves"><li class="k1"><b>Look down</b> for the next reel.</li><li class="k2"><b>Smile</b> to like it.</li><li class="k3"><b>Wink your right eye</b> to pause.</li></ul></div><svg class="scene eat" viewBox="0 0 540 410" role="img" aria-label="A face looks down and the phone moves to the next video. It smiles and a heart appears. It winks and the video pauses."><g class="face "><circle class="ring" cx="92" cy="150" r="62"/><circle class="ring" cx="238" cy="150" r="62"/><g class="pupils"><circle class="p pl" cx="92" cy="150" r="24"/><circle class="p" cx="238" cy="150" r="24"/></g><path class="lid" d="M34 154q58 26 116 0"/><path class="m m0" d="M128 276h74"/><path class="m smile" d="M112 262q53 58 106 0"/><ellipse class="m open" cx="165" cy="278" rx="26" ry="30"/></g><rect x="338" y="24" width="184" height="362" rx="30" fill="#000"/><clipPath id="c2"><rect x="352" y="38" width="156" height="334" rx="18"/></clipPath><g clip-path="url(#c2)"><g class="page"><g transform="translate(0 0)"><rect x="352" y="38" width="156" height="334" fill="#0A7D6E"/><circle cx="466" cy="96" r="22" fill="#fff" opacity=".85"/><path d="M352 254l58-62 44 48 26-28 28 32v112H352z" fill="#000" opacity=".28"/><rect x="370" y="330" width="96" height="9" rx="4" fill="#fff" opacity=".9"/><rect x="370" y="348" width="58" height="7" rx="3" fill="#fff" opacity=".6"/></g><g transform="translate(0 344)"><rect x="352" y="38" width="156" height="334" fill="#F28C1B"/><circle cx="472" cy="96" r="22" fill="#fff" opacity=".85"/><path d="M352 246l58-62 44 48 26-28 28 32v112H352z" fill="#000" opacity=".28"/><rect x="370" y="330" width="110" height="9" rx="4" fill="#fff" opacity=".9"/><rect x="370" y="348" width="66" height="7" rx="3" fill="#fff" opacity=".6"/></g></g><path class="heart" d="M430 236c-46-32-58-54-50-74 9-22 38-22 50 2 12-24 41-24 50-2 8 20-4 42-50 74z"/><g class="b3"><rect x="352" y="38" width="156" height="334" fill="#000" opacity=".45"/><rect x="404" y="172" width="18" height="66" rx="5" fill="#fff"/><rect x="438" y="172" width="18" height="66" rx="5" fill="#fff"/></g></g></svg></div></section>
+<section class="band night" id="baby"><div class="wrap two"><div><h2>Baby finally asleep?</h2><p class="lead">No tapping, no talking, no sound. GAZE UI doesn’t even listen.</p><ul class="moves"><li class="k1"><b>Look down</b> to scroll.</li><li class="k2"><b>Look up</b> to go back.</li><li class="k3"><b>Smile</b> to like.</li></ul></div><svg class="scene baby" viewBox="0 0 540 410" role="img" aria-label="A face looks down and the page scrolls. It looks up and the page scrolls back. It smiles and a heart appears."><g class="face "><circle class="ring" cx="92" cy="150" r="62"/><circle class="ring" cx="238" cy="150" r="62"/><g class="pupils"><circle class="p pl" cx="92" cy="150" r="24"/><circle class="p" cx="238" cy="150" r="24"/></g><path class="lid" d="M34 154q58 26 116 0"/><path class="m m0" d="M128 276h74"/><path class="m smile" d="M112 262q53 58 106 0"/><ellipse class="m open" cx="165" cy="278" rx="26" ry="30"/></g><rect x="338" y="24" width="184" height="362" rx="30" fill="#000"/><clipPath id="c3"><rect x="352" y="38" width="156" height="334" rx="18"/></clipPath><g clip-path="url(#c3)"><g class="page"><g transform="translate(0 0)"><rect x="352" y="38" width="156" height="334" fill="#3B4FB8"/><circle cx="466" cy="96" r="22" fill="#fff" opacity=".85"/><path d="M352 254l58-62 44 48 26-28 28 32v112H352z" fill="#000" opacity=".28"/><rect x="370" y="330" width="96" height="9" rx="4" fill="#fff" opacity=".9"/><rect x="370" y="348" width="58" height="7" rx="3" fill="#fff" opacity=".6"/></g><g transform="translate(0 344)"><rect x="352" y="38" width="156" height="334" fill="#7A4BC2"/><circle cx="472" cy="96" r="22" fill="#fff" opacity=".85"/><path d="M352 246l58-62 44 48 26-28 28 32v112H352z" fill="#000" opacity=".28"/><rect x="370" y="330" width="110" height="9" rx="4" fill="#fff" opacity=".9"/><rect x="370" y="348" width="66" height="7" rx="3" fill="#fff" opacity=".6"/></g></g><path class="heart" d="M430 236c-46-32-58-54-50-74 9-22 38-22 50 2 12-24 41-24 50-2 8 20-4 42-50 74z"/></g></svg></div></section>
+<section class="plain"><div class="wrap">
+<h2>Not sure what you’re looking at? Ask.</h2>
+<div class="asks">
+<div><h3>A word</h3><p class="soft">See it in your language. Many languages work without internet.</p></div>
+<div><h3>A menu</h3><p class="soft">Find out what each dish is, then ask “is it spicy?”</p></div>
+<div><h3>A product</h3><p class="soft">Get its name and what it’s for.</p></div>
+<div><h3>A button</h3><p class="soft">Hold your eyes on it, and it’s pressed.</p></div>
 </div>
-<div style="flex: 1 1 300px; display: flex; justify-content: center">
-<svg width="340" height="340" viewBox="0 0 340 340" aria-hidden="true" style="max-width: 100%; height: auto">
-<circle cx="170" cy="170" r="162" fill="none" stroke="#ffffff" stroke-width="7"></circle>
-<circle class="pupil" cx="170" cy="170" r="50" fill="#3DFF9A" style="animation: look 8s ease-in-out infinite"></circle>
-</svg>
-</div>
-</section>
-
-<section id="watch" style="border-top: 1px solid #2A2A2A">
-<div style="padding: 96px 24px; display: flex; flex-direction: column; align-items: center; gap: 20px">
-<video id="demo" src="gaze-demo.mp4" poster="gaze-demo.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="A father with a sleeping baby in his arms scrolls his phone with his eyes, then smiles. Text: Baby asleep. Arms full. Still scrolling." style="width: 100%; max-width: 400px; height: auto; aspect-ratio: 9 / 16; border-radius: 28px; border: 1px solid #2A2A2A; background: #000000"></video>
-<p style="margin: 0; max-width: 400px; text-align: center; font-size: 15px; line-height: 1.5; color: #A6A6A6">Made with AI to show the idea. Not a recording of the app.</p>
-</div>
-</section>
-
-<section id="ask" style="border-top: 1px solid #2A2A2A">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
-<h2 style="margin: 0; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; letter-spacing: -0.03em; font-weight: 600">What are you looking at?</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px">
-<div style="border-top: 1px solid #5A5A5A; padding-top: 20px"><h3 style="margin: 0; font-size: 22px; font-weight: 500; color: #3DFF9A">A button</h3><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.7; color: #A6A6A6">GAZE UI presses it.</p></div>
-<div style="border-top: 1px solid #5A5A5A; padding-top: 20px"><h3 style="margin: 0; font-size: 22px; font-weight: 500; color: #3DFF9A">A word</h3><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.7; color: #A6A6A6">See it in your language. Many languages work without internet.</p></div>
-<div style="border-top: 1px solid #5A5A5A; padding-top: 20px"><h3 style="margin: 0; font-size: 22px; font-weight: 500; color: #3DFF9A">A product</h3><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.7; color: #A6A6A6">AI names it and says what it is for.</p></div>
-<div style="border-top: 1px solid #5A5A5A; padding-top: 20px"><h3 style="margin: 0; font-size: 22px; font-weight: 500; color: #3DFF9A">A menu</h3><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.7; color: #A6A6A6">AI explains the dishes. Ask more by voice, such as "is it spicy?"</p></div>
-<div style="border-top: 1px solid #5A5A5A; padding-top: 20px"><h3 style="margin: 0; font-size: 22px; font-weight: 500; color: #3DFF9A">A name you know</h3><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.7; color: #A6A6A6">See your own note about them. GAZE UI goes by the written name and never recognises faces.</p></div>
-</div>
-<p style="margin: 0; max-width: 46em; font-size: 15px; line-height: 1.6; color: #A6A6A6">This works on what is on your phone screen. Products and menus need online AI, which is off until you switch it on with your own Claude key. AI can be wrong, so check allergies and anything else that matters.</p>
-</div>
-</section>
-
-<section id="controls" style="border-top: 1px solid #2A2A2A">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
-<h2 style="margin: 0; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; letter-spacing: -0.03em; font-weight: 600">A language you already speak.</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 500; color: #3DFF9A">Eyes</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #A6A6A6">Look down or up to scroll.<br>Glance left or right to go back or forward.<br>With the pointer on, hold your eyes on something to press it or ask about it.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 500; color: #3DFF9A">Face</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #A6A6A6">Smile to like.<br>Raise your eyebrows to react with surprise.<br>Wink your right eye to tap.<br>Open your mouth for the pointer.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 500; color: #3DFF9A">Voice</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #A6A6A6">Scroll down. Scroll up.<br>Next. Previous.<br>Like. Open.<br>What is this? Translate.<br>Stop Gaze. Start Gaze.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 500; color: #3DFF9A">Head</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #A6A6A6">Tilt left or right for two extra actions of your choosing.</p>
-</div>
-</div>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A6A6A6">Gestures can be changed or switched off. Like and reactions depend on the app you are in having those buttons.</p>
-</div>
-</section>
-
-<section style="border-top: 1px solid #2A2A2A">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
-<h2 style="margin: 0; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; letter-spacing: -0.03em; font-weight: 600">Three steps, then hands off.</h2>
-<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px">
-<li style="border-top: 1px solid #5A5A5A; padding-top: 20px"><div style="font-size: 22px; font-weight: 500">1. Allow</div><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.55; color: #A6A6A6">Give camera access and turn on GAZE UI in Android's Accessibility settings. The microphone is optional.</p></li>
-<li style="border-top: 1px solid #5A5A5A; padding-top: 20px"><div style="font-size: 22px; font-weight: 500">2. Calibrate</div><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.55; color: #A6A6A6">Follow a dot around the screen. It takes about 40 seconds.</p></li>
-<li style="border-top: 1px solid #5A5A5A; padding-top: 20px"><div style="font-size: 22px; font-weight: 500">3. Start</div><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.55; color: #A6A6A6">Choose Cooking, Eating or mehndi, Baby asleep or your own settings, press Start and open another app. A small green dot shows the camera is on; tap it to stop.</p></li>
+<p class="soft small" style="max-width:44em">This works on whatever is on your phone’s screen. Open your mouth for a moment to bring up the pointer, then look. Menus and products need online AI with your own Claude key. AI can be wrong, so check allergies yourself.</p>
+</div></section>
+<section class="plain" id="install"><div class="wrap">
+<h2>Set up in a few minutes.</h2>
+<ol class="steps">
+<li><div><h3>Download and open the file</h3><p class="soft">GAZE UI isn’t on the Play Store yet, so your phone asks if your browser may install apps. Allow it, then tap Install. Google may also say it doesn’t know this app. Carry on only if you downloaded it from gazeui.app.</p></div></li>
+<li><div><h3>Allow the camera and accessibility</h3><p class="soft">The camera sees where you look. Accessibility lets GAZE UI scroll other apps for you. If Android says “Restricted setting”, open App info, tap the three dots and choose Allow restricted settings.</p></div></li>
+<li><div><h3>Follow the dot</h3><p class="soft">In about 40 seconds, GAZE UI learns how your eyes move.</p></div></li>
+<li><div><h3>Tap what you’re doing</h3><p class="soft">Choose Cooking, Eating or mehndi, or Baby asleep. Try the movements, then open any app.</p></div></li>
 </ol>
+</div></section>
+<section class="plain" id="questions"><div class="wrap">
+<h2>Before you download</h2>
+<div class="faq">
+<details><summary>Does it record me?</summary><div class="soft"><p>No. Camera images are analysed on your phone and are never saved or sent. A small green dot shows whenever the camera is on. Tap it to stop.</p></div></details>
+<details id="privacy"><summary>What else can it see, and what is ever sent?</summary><div class="soft"><p>To press buttons and answer you, GAZE UI reads what is on screen at that moment and may take a picture of it. It does not keep either.</p><p>Online AI is off until you allow it. Then, only when you ask, the part of the screen you looked at, and any follow-up question you speak, is sent to Anthropic, which runs the Claude AI. That can include messages or names if they are there. Screens with a password field are not sent.</p><p>Translation runs on your phone. Each language is downloaded from Google once. Voice uses Android’s speech service, which on some phones processes audio online.</p></div></details>
+<details><summary>Is it really free?</summary><div class="soft"><p>Yes, the app is free. Only the optional online AI costs money: you use your own Claude key and pay Anthropic for what you ask.</p></div></details>
+<details><summary>How well does it work?</summary><div class="soft"><p>It’s an early version. It’s best at big movements such as scrolling, nodding and smiling, in good light, with your face in front of the phone. It isn’t precise enough for tiny buttons, and it can misread you. Liking works in apps that have a like button GAZE UI can find.</p></div></details>
+<details><summary>Does it work with glasses?</summary><div class="soft"><p>Wear them while you follow the dot, so GAZE UI learns your eyes with them on. Tinted lenses or strong reflections can get in the way.</p></div></details>
+<details><summary>Will it drain my battery?</summary><div class="soft"><p>It uses noticeably more while it’s on, because the camera is running. Stop it when you’re done.</p></div></details>
+<details><summary>Does it work on iPhone?</summary><div class="soft"><p>No. GAZE UI needs Android 11 or newer.</p></div></details>
 </div>
-</section>
-
-<section id="privacy" style="border-top: 1px solid #2A2A2A">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px">
-<h2 style="flex: 1 1 380px; margin: 0; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; letter-spacing: -0.03em; font-weight: 600">Your face stays on your phone.</h2>
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px; font-size: 18px; line-height: 1.6; color: #A6A6A6">
-<p style="margin: 0">Camera images are analysed on the device. They are never saved or sent.</p>
-<p style="margin: 0">To press buttons and answer you, GAZE UI reads what is on screen at that moment and may take a picture of it. It does not keep either.</p>
-<p style="margin: 0">Online AI is off until you allow it. Then, only when you ask, the part of the screen you looked at, and any follow-up question you speak, is sent to Anthropic, which runs the Claude AI. That can include messages or names if they are there. Screens with a password field are not sent.</p>
-<p style="margin: 0">Translation runs on your phone. Each language is downloaded from Google once.</p>
-<p style="margin: 0">Voice uses Android's speech service. On some phones that service processes audio online.</p>
+</div></section>
+<section class="get" id="get"><div class="wrap">
+<div class="in">
+<h2>Hands full? You’re&nbsp;ready.</h2>
+<a class="btn android" href="https://github.com/mrdeepakravindran/gaze-ui/releases/latest/download/GAZE-UI-debug.apk">Download GAZE UI, free</a>
+<button class="btn iphone" id="share" type="button">Send to an Android phone</button>
+<p id="count" hidden style="font-size:21px"><b id="count-n" style="font-weight:600"></b> downloads so far</p>
+<p class="small" style="max-width:32em">110 MB, so use Wi-Fi. <span id="ver">This is an early test version</span> for Android 11 and newer. <a href="#install">How to install</a></p>
 </div>
-</div>
-</section>
-
-<section id="get" style="border-top: 1px solid #2A2A2A">
-<div style="max-width: 1200px; margin: 0 auto; padding: 120px 24px; display: flex; flex-direction: column; gap: 28px; align-items: flex-start">
-<h2 style="margin: 0; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.04em; font-weight: 600">Try GAZE UI.</h2>
-<p style="margin: 0; max-width: 34em; font-size: 18px; line-height: 1.6; color: #A6A6A6">This is an early build for Android 11 and newer. Eye tracking works best in good light, for large movements rather than tiny targets. Running the camera uses noticeably more battery.</p>
-<a href="https://github.com/mrdeepakravindran/gaze-ui/releases/download/v1.7.1/GAZE-UI-debug.apk" style="background: #ffffff; color: #000000; text-decoration: none; font-weight: 500; font-size: 17px; padding: 18px 32px; border-radius: 999px">Download the APK (110 MB)</a>
-<p id="count" hidden style="margin: 0; display: flex; align-items: baseline; gap: 12px; color: #A6A6A6; font-size: 18px"><b id="count-n" style="color: #3DFF9A; font-size: 44px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums"></b><span id="count-l"></span></p>
-<p style="margin: 0; max-width: 34em; font-size: 15px; line-height: 1.6; color: #A6A6A6">Version 1.7.1, a test build. Your phone will ask you to allow installs from your browser. If Accessibility says "Restricted setting", open App info, tap the three dots and choose Allow restricted settings.</p>
-</div>
-</section>
-
-<footer style="border-top: 1px solid #2A2A2A">
-<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; font-size: 14px; color: #A6A6A6">GAZE UI. Eyes, expressions and voice.</div>
-</footer>
-</div>
+<div class="qr"><svg role="img" aria-label="QR code for gazeui.app" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" class="segno"><path fill="#fff" d="M0 0h29v29h-29z"/><path class="qrline" stroke="#000" d="M2 2.5h7m1 0h1m1 0h3m2 0h1m2 0h7m-25 1h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m5 0h2m2 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m2 0h1m3 0h1m1 0h2m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h4m1 0h1m1 0h1m-15 1h2m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h5m-25 1h1m1 0h4m1 0h1m1 0h2m1 0h1m3 0h3m5 0h1m-25 1h2m2 0h3m2 0h5m2 0h1m1 0h2m2 0h3m-25 1h1m1 0h2m1 0h1m1 0h1m1 0h1m6 0h1m6 0h1m-22 1h1m3 0h1m1 0h1m1 0h2m3 0h4m2 0h1m1 0h2m-24 1h2m1 0h2m1 0h1m2 0h3m5 0h1m2 0h1m2 0h1m-25 1h1m2 0h1m1 0h3m2 0h1m1 0h3m4 0h1m2 0h3m-24 1h1m6 0h4m2 0h2m1 0h2m1 0h1m2 0h1m-24 1h1m1 0h1m1 0h3m1 0h2m2 0h2m1 0h7m-14 1h2m1 0h2m2 0h2m3 0h2m1 0h2m-25 1h7m1 0h2m3 0h1m1 0h2m1 0h1m1 0h2m1 0h2m-25 1h1m5 0h1m2 0h1m1 0h1m2 0h1m1 0h1m3 0h2m1 0h2m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h6m2 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h1m7 0h4m-23 1h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h2m3 0h1m3 0h1m-25 1h1m5 0h1m1 0h7m1 0h1m3 0h2m1 0h1m-24 1h7m3 0h3m2 0h5m3 0h2"/></svg>
+Point your Android phone’s camera here to open this page on it.</div>
+</div></section>
+</main>
+<footer><div class="wrap">GAZE UI. Your eyes, your face, your voice.</div></footer>
+<div class="bar" id="bar" hidden><a class="btn dl" href="#get">Get the free Android app</a></div>
 <script>
-// Real downloads of every version's APK, as counted by GitHub. If GitHub can't be reached, nothing is shown.
 (function(){
-  var KEY='gaze-downloads',box=document.getElementById('count');
-  function show(n){if(!(n>0))return;document.getElementById('count-n').textContent=n.toLocaleString('en-IN');document.getElementById('count-l').textContent=n===1?'download':'downloads';box.hidden=false}
-  var old=null;try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  if(old&&Date.now()-old.t<6e5){show(old.n);return}
+  var APK='https://github.com/mrdeepakravindran/gaze-ui/releases/latest/download/GAZE-UI-debug.apk',ua=navigator.userAgent,$=function(i){return document.getElementById(i)};
+  // On an Android phone every button downloads. Anywhere else it leads to the QR code or to sharing.
+  if(/Android/i.test(ua))document.querySelectorAll('.dl').forEach(function(a){a.href=APK;a.textContent='Download GAZE UI, free'});
+  if(/iPhone|iPad|iPod/.test(ua)){document.documentElement.classList.add('ios');document.querySelectorAll('.dl').forEach(function(a){a.textContent='Send to an Android phone';a.onclick=function(e){e.preventDefault();send(a)}})}
+  $('share').onclick=function(){send(this)};
+  function send(b){var u='https://gazeui.app';if(navigator.share)navigator.share({title:'GAZE UI',text:'Use your Android phone with your eyes.',url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){b.textContent='Link copied'})}
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,v=$('demo'),p=$('pause');
+  function state(){p.classList.toggle('off',v.paused);p.setAttribute('aria-label',v.paused?'Play the video':'Pause the video')}
+  p.onclick=function(){v.paused?v.play():v.pause()};v.onplay=v.onpause=state;if(calm){v.autoplay=false;v.pause()}state();
+  if('IntersectionObserver' in window){
+    if(!calm){var o=new IntersectionObserver(function(l){l.forEach(function(e){e.target.classList.toggle('run',e.isIntersecting)})},{threshold:.25});document.querySelectorAll('.band').forEach(function(b){o.observe(b)})}
+    var near={},w=new IntersectionObserver(function(l){l.forEach(function(e){near[e.target.id]=e.isIntersecting});$('bar').hidden=!!(near['hero-btn']||near.get)});w.observe($('hero-btn'));w.observe($('get'));
+  }
+  // Version and downloads come from GitHub. The count appears once it reaches 100.
+  var KEY='gaze-releases',old=null;
+  function show(d){if(!d)return;if(d.v)$('ver').textContent='Version '+d.v+' is an early test version';if(d.n>=100){$('count-n').textContent=d.n.toLocaleString('en-IN');$('count').hidden=false}}
+  try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(old&&Date.now()-old.t<6e5){show(old);return}
   fetch('https://api.github.com/repos/mrdeepakravindran/gaze-ui/releases?per_page=100').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
-    var n=0;list.forEach(function(r){r.assets.forEach(function(a){if(/\.apk$/i.test(a.name))n+=a.download_count})});
-    try{localStorage.setItem(KEY,JSON.stringify({n:n,t:Date.now()}))}catch(e){}
-    show(n)
-  }).catch(function(){if(old)show(old.n)})
+    var n=0,top=list.filter(function(r){return !r.prerelease&&!r.draft&&r.tag_name})[0];
+    list.forEach(function(r){r.assets.forEach(function(a){if(/\.apk$/i.test(a.name))n+=a.download_count})});
+    var d={n:n,v:top?top.tag_name.replace(/^v/,''):'',t:Date.now()};try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}show(d)
+  }).catch(function(){show(old)});
 })();
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){var v=document.getElementById('demo');v.autoplay=false;v.pause();}
 </script>
 </body>
 </html>
